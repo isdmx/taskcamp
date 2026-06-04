@@ -1,0 +1,118 @@
+{% extends 'base.html' %}
+
+{% load i18n %}
+
+{% block container %}
+    <h1>{% translate 'Home' %}</h1>
+    <hr>
+    <div class="row">
+        <div class="col-md-4 mb-3">
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="card-title">
+                        {% translate 'Projects' %}
+                    </h5>
+                    <ul class="list-group">
+                        <li class="list-group-item d-flex justify-content-between align-items-center">
+                            {% translate 'Total' %}
+                            <span class="badge rounded-pill  bg-info">
+                                {{ projects.total }}
+                            </span>
+                        </li>
+                        <li class="list-group-item d-flex justify-content-between align-items-center">
+                            {% translate 'In progress' %}
+                            <span class="badge rounded-pill bg-primary">
+                                {{ projects.in_progress }}
+                            </span>
+                        </li>
+                        <li class="list-group-item d-flex justify-content-between align-items-center">
+                            {% translate 'Overdue' %}
+                            <span class="badge rounded-pill bg-danger">
+                                {{ projects.overdue }}
+                            </span>
+                        </li>
+                        <li class="list-group-item d-flex justify-content-between align-items-center">
+                            {% translate 'Completed' %}
+                            <span class="badge rounded-pill bg-success">
+                                {{ projects.completed }}
+                            </span>
+                        </li>
+                    </ul>
+                    <a href="{% url 'project-list' %}" class="btn btn-primary mt-3">
+                        {% translate 'Open projects' %}
+                    </a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4 mb-3">
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="card-title">
+                        {% translate 'Tasks' %}
+                    </h5>
+                    <ul class="list-group">
+                        <li class="list-group-item d-flex justify-content-between align-items-center">
+                            {% translate 'Total' %}
+                            <span class="badge rounded-pill bg-info">
+                                {{ tasks.total }}
+                            </span>
+                        </li>
+                        <li class="list-group-item d-flex justify-content-between align-items-center">
+                            {% translate 'In progress' %}
+                            <span class="badge rounded-pill bg-primary">
+                                {{ tasks.in_progress }}
+                            </span>
+                        </li>
+                        <li class="list-group-item d-flex justify-content-between align-items-center">
+                            {% translate 'Overdue' %}
+                            <span class="badge rounded-pill bg-danger">
+                                {{ tasks.overdue }}
+                            </span>
+                        </li>
+                        <li class="list-group-item d-flex justify-content-between align-items-center">
+                            {% translate 'Completed' %}
+                            <span class="badge rounded-pill bg-success">
+                                {{ tasks.completed }}
+                            </span>
+                        </li>
+                    </ul>
+                    <a href="{% url 'projects-task-list' %}" class="btn btn-primary mt-3">
+                        {% translate 'Open Tasks' %}
+                    </a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4 mb-3">
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="card-title">
+                        {% translate 'Employees' %}
+                    </h5>
+                    <ul class="list-group">
+                        <li class="list-group-item d-flex justify-content-between align-items-center">
+                            {% translate 'Total' %}
+                            <span class="badge rounded-pill  bg-info">
+                                {{ employees.total }}
+                            </span>
+                        </li>
+                        <li class="list-group-item d-flex justify-content-between align-items-center">
+                            {% translate 'Busy' %}
+                            <span class="badge rounded-pill bg-success">
+                                {{ employees.assigned_for_today }}
+                            </span>
+                        </li>
+                        <li class="list-group-item d-flex justify-content-between align-items-center">
+                            {% translate 'Without tasks' %}
+                            <span class="badge rounded-pill bg-danger">
+                                {{ employees.not_assigned_for_today }}
+                            </span>
+                        </li>
+                    </ul>
+                    <a href="{% url 'employee-list' %}" class="btn btn-primary mt-3">
+                        {% translate 'Open employees' %}
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}

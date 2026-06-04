@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% load i18n %}
+{% block container %}
+    <h1>{% translate 'Unauthorized' %}</h1>
+    <hr>
+    {% if request.META.HTTP_REFERER %}
+        <a href="{{ request.META.HTTP_REFERER }}">{% translate 'Back' %}</a>
+    {% endif %}
+    <p>
+        {% translate message %}
+    </p>
+{% endblock %}

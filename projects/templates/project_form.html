@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+
+{% load i18n %}
+
+{% block container %}
+    {% if project %}
+            <h1>{{ project.title }} #{{ project.id }}</h1>
+    {% else %}
+    <h1>{% translate 'Create' %}</h1>
+    {% endif %}
+    <hr>
+    <form method="post">{% csrf_token %}
+
+        {{ form.as_p }}
+
+        <input type="submit" class="btn btn-primary btn-lg"
+               value="{% translate 'Save' %}">
+        {% if request.META.HTTP_REFERER %}
+            <a href="{{ request.META.HTTP_REFERER }}" class="btn btn-secondary btn-lg">
+                {% translate 'Cancel' %}
+            </a>
+        {% else %}
+            <a href="{% url 'project-list' %}" class="btn btn-secondary btn-lg">
+                {% translate 'Cancel' %}
+            </a>
+        {% endif %}
+
+
+    </form>
+
+{% endblock %}
